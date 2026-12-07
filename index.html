@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Tape le pad. — Face B</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="ressources/ondes.js" defer></script>
+  <script src="ressources/affichage.js" defer></script>
+  <script src="ressources/console.js" defer></script>
+  <!-- Étape 1. Ajoute ici la balise qui charge jeu.js. -->
+</head>
+<body>
+  <header class="entete">
+    <div class="marque" aria-label="Face B">
+      <span class="disque" aria-hidden="true"></span><strong>FACE B</strong>
+    </div>
+    <button id="son" class="audio-switch" type="button" aria-label="Son" aria-pressed="true">
+      <span class="icone-son" aria-hidden="true"><i></i></span>
+      <span id="etat-son">Son activé</span>
+    </button>
+  </header>
+  <main>
+    <div class="titre-ligne">
+      <div>
+        <h1>Tape le pad<span>.</span></h1>
+        <p id="consigne">Branche ton fichier jeu.js pour commencer.</p>
+      </div>
+      <div class="modes" role="group" aria-label="Mode de jeu">
+        <button type="button" id="libre" aria-pressed="true">Jeu libre</button>
+        <button type="button" id="defi" aria-pressed="false">Défi 5 frappes</button>
+      </div>
+    </div>
+    <section class="machine" aria-label="Boîte à rythmes">
+      <i class="vis v1" aria-hidden="true"></i><i class="vis v2" aria-hidden="true"></i>
+      <i class="vis v3" aria-hidden="true"></i><i class="vis v4" aria-hidden="true"></i>
+      <div class="panneau">
+        <div class="ecran">
+          <div class="lecture">
+            <span id="legende">ÉCHANTILLON</span>
+            <strong id="lecture" aria-live="polite">En attente</strong>
+          </div>
+          <div class="trace"><canvas id="oscillo" width="480" height="98" aria-hidden="true"></canvas></div>
+        </div>
+        <div class="grille" aria-hidden="true"></div>
+      </div>
+      <div class="pads" role="group" aria-label="Pads de percussion">
+          <button class="pad kick" type="button" data-son="kick" data-touche="a" aria-label="Kick, touche A" aria-keyshortcuts="A">
+            <span class="pad-top"><kbd aria-hidden="true">A</kbd><i class="voyant" aria-hidden="true"></i></span>
+            <canvas class="mini-onde" width="184" height="38" aria-hidden="true"></canvas>
+            <span class="nom">Kick</span>
+          </button>
+          <button class="pad" type="button" data-son="snare" data-touche="z" aria-label="Snare, touche Z" aria-keyshortcuts="Z">
+            <span class="pad-top"><kbd aria-hidden="true">Z</kbd><i class="voyant" aria-hidden="true"></i></span>
+            <canvas class="mini-onde" width="184" height="38" aria-hidden="true"></canvas>
+            <span class="nom">Snare</span>
+          </button>
+          <button class="pad" type="button" data-son="hat" data-touche="e" aria-label="Hi-hat, touche E" aria-keyshortcuts="E">
+            <span class="pad-top"><kbd aria-hidden="true">E</kbd><i class="voyant" aria-hidden="true"></i></span>
+            <canvas class="mini-onde" width="184" height="38" aria-hidden="true"></canvas>
+            <span class="nom">Hi-hat</span>
+          </button>
+          <button class="pad" type="button" data-son="clap" data-touche="q" aria-label="Clap, touche Q" aria-keyshortcuts="Q">
+            <span class="pad-top"><kbd aria-hidden="true">Q</kbd><i class="voyant" aria-hidden="true"></i></span>
+            <canvas class="mini-onde" width="184" height="38" aria-hidden="true"></canvas>
+            <span class="nom">Clap</span>
+          </button>
+          <button class="pad" type="button" data-son="tom" data-touche="s" aria-label="Tom, touche S" aria-keyshortcuts="S">
+            <span class="pad-top"><kbd aria-hidden="true">S</kbd><i class="voyant" aria-hidden="true"></i></span>
+            <canvas class="mini-onde" width="184" height="38" aria-hidden="true"></canvas>
+            <span class="nom">Tom</span>
+          </button>
+          <button class="pad" type="button" data-son="rim" data-touche="d" aria-label="Rimshot, touche D" aria-keyshortcuts="D">
+            <span class="pad-top"><kbd aria-hidden="true">D</kbd><i class="voyant" aria-hidden="true"></i></span>
+            <canvas class="mini-onde" width="184" height="38" aria-hidden="true"></canvas>
+            <span class="nom">Rimshot</span>
+          </button>
+      </div>
+    </section>
+    <p class="sr" id="annonce" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="pied">
+      <span class="instrument"><i aria-hidden="true"></i> BOÎTE À RYTHMES</span>
+    </div>
+    <p id="erreur-audio" role="alert" hidden>Le son n’a pas pu démarrer. Appuie de nouveau sur un pad.</p>
+  </main>
+
+  <!-- Chaque pad possède un son. -->
+  <audio id="son-kick" src="sons/kick.wav" preload="auto"></audio>
+  <audio id="son-snare" src="sons/snare.wav" preload="auto"></audio>
+  <audio id="son-hat" src="sons/hat.wav" preload="auto"></audio>
+  <audio id="son-clap" src="sons/clap.wav" preload="auto"></audio>
+  <audio id="son-tom" src="sons/tom.wav" preload="auto"></audio>
+  <audio id="son-rim" src="sons/rim.wav" preload="auto"></audio>
+</body>
+</html>
